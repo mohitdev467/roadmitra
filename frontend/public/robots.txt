@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /mechanic
+Disallow: /owner
+Disallow: /admin
+Disallow: /reset-password
+Disallow: /verify-email
+
+Sitemap: https://roadmitra.in/sitemap.xml

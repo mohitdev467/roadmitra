@@ -1,0 +1,50 @@
+import {
+  TbAlertTriangle,
+  TbBellRinging,
+  TbBuildingStore,
+  TbClipboardList,
+  TbCrown,
+  TbLayoutDashboard,
+  TbReportMoney,
+  TbSettings,
+  TbSos,
+  TbSpeakerphone,
+  TbTool,
+  TbUsers,
+  TbWallet,
+} from 'react-icons/tb';
+
+export const MENUS = {
+  CUSTOMER: [
+    { key: '/app', icon: <TbTool />, label: 'Book a Mechanic', tour: 'nav-book' },
+    { key: '/app/bookings', icon: <TbClipboardList />, label: 'My Bookings', tour: 'nav-bookings' },
+    { key: '/app/membership', icon: <TbCrown />, label: 'RSA Membership', tour: 'nav-membership' },
+  ],
+  MECHANIC: [
+    { key: '/mechanic', icon: <TbLayoutDashboard />, label: 'Dashboard' },
+    { key: '/mechanic/bookings', icon: <TbClipboardList />, label: 'My Jobs' },
+    { key: '/mechanic/wallet', icon: <TbWallet />, label: 'Wallet', tour: 'nav-wallet' },
+    { key: '/mechanic/profile', icon: <TbSettings />, label: 'Profile & KYC', tour: 'nav-profile' },
+  ],
+  GARAGE_OWNER: [
+    { key: '/owner', icon: <TbLayoutDashboard />, label: 'Dashboard' },
+    { key: '/owner/requests', icon: <TbBellRinging />, label: 'Live Requests', tour: 'nav-requests' },
+    { key: '/owner/bookings', icon: <TbClipboardList />, label: 'Bookings' },
+    { key: '/owner/team', icon: <TbUsers />, label: 'Mechanic Team', tour: 'nav-team' },
+    { key: '/owner/garages', icon: <TbBuildingStore />, label: 'My Garages' },
+    { key: '/owner/wallet', icon: <TbWallet />, label: 'Wallet', tour: 'nav-wallet' },
+  ],
+  SUPER_ADMIN: [
+    { key: '/admin', icon: <TbLayoutDashboard />, label: 'Overview' },
+    { key: '/admin/sos', icon: <TbSos />, label: 'SOS Console', tour: 'nav-sos' },
+    { key: '/admin/bookings', icon: <TbClipboardList />, label: 'Bookings' },
+    { key: '/admin/users', icon: <TbUsers />, label: 'Users' },
+    { key: '/admin/mechanics', icon: <TbTool />, label: 'Mechanics & KYC' },
+    { key: '/admin/garages', icon: <TbBuildingStore />, label: 'Garages' },
+    { key: '/admin/dues', icon: <TbAlertTriangle />, label: 'Partner Dues' },
+    { key: '/admin/services', icon: <TbSettings />, label: 'Service Catalog' },
+    { key: '/admin/pricing', icon: <TbReportMoney />, label: 'Pricing & Policy', tour: 'nav-pricing' },
+    { key: '/admin/memberships', icon: <TbCrown />, label: 'Memberships' },
+    { key: '/admin/leads', icon: <TbSpeakerphone />, label: 'Fleet Leads' },
+  ],
+};
