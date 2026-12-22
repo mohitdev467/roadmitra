@@ -18,8 +18,10 @@
 .rm-pub-header--solid .rm-pub-header__nav a { color: var(--rm-ink-soft); }
 .rm-pub-header--solid .rm-pub-header__nav a:hover { background: var(--rm-primary-soft); color: var(--rm-primary); }
 .rm-pub-header__actions { display: flex; gap: 8px; align-items: center; }
-.rm-pub-header__login { color: #fff !important; }
-.rm-pub-header--solid .rm-pub-header__login { color: var(--rm-ink) !important; }
+.rm-pub-header__login { color: #fff !important; background: rgba(4, 40, 8, 0.72) !important; border: 1px solid rgba(255, 255, 255, 0.28) !important; backdrop-filter: blur(8px); font-weight: 700 !important; padding: 0 18px !important; }
+.rm-pub-header__login:hover { background: rgba(4, 40, 8, 0.9) !important; color: #fff !important; }
+.rm-pub-header--solid .rm-pub-header__login { color: var(--rm-ink) !important; background: var(--rm-primary-soft) !important; border-color: var(--rm-border) !important; }
+.rm-pub-header--solid .rm-pub-header__login:hover { background: #dcefe3 !important; color: var(--rm-ink) !important; }
 .rm-pub-header__burger { display: none !important; margin-left: auto; color: #fff !important; }
 .rm-pub-header--solid .rm-pub-header__burger { color: var(--rm-ink) !important; }
 .rm-pub-drawer__nav { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
