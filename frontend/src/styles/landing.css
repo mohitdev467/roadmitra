@@ -193,15 +193,17 @@
 .rm-footer { background: var(--rm-ink); color: rgba(255, 255, 255, 0.7); padding: 64px 0 24px; }
 .rm-footer__grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
 .rm-footer__brand p { margin: 16px 0; font-size: 14px; line-height: 1.6; max-width: 300px; }
-.rm-footer__social { display: flex; gap: 10px; }
-.rm-footer__social a { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 18px; transition: background 0.2s; }
-.rm-footer__social a:hover { background: var(--rm-primary); }
+.rm-footer__social { display: flex; gap: 12px; }
+.rm-footer__grid .rm-footer__social a { width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; font-size: 22px; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.rm-footer__grid .rm-footer__social a:hover { background: var(--rm-primary); border-color: var(--rm-primary); color: #fff; transform: translateY(-2px); }
 .rm-footer h4 { color: #fff; margin: 0 0 14px; font-size: 15px; }
 .rm-footer__grid > div:not(.rm-footer__brand) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .rm-footer__grid a { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
 .rm-footer__grid a:hover { color: #fff; }
 .rm-footer__muted { font-size: 12px; color: rgba(255, 255, 255, 0.5); }
-.rm-footer__bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; }
+.rm-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; }
+.rm-footer__india { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
+.rm-footer__flag { border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); flex-shrink: 0; }
 
 /* Legal */
 .rm-legal { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding-top: 40px; padding-bottom: 80px; min-height: 70vh; }

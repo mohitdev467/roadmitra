@@ -59,7 +59,16 @@ export default function PublicFooter() {
       </div>
       <div className="rm-container rm-footer__bottom">
         <span>© {new Date().getFullYear()} RoadMitra Technologies Pvt. Ltd.</span>
-        <span>Made in India 🇮🇳</span>
+        <span className="rm-footer__india">
+          Made in India
+          <svg className="rm-footer__flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+            <rect width="24" height="5.33" fill="#FF9933" rx="1.5" />
+            <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
+            <rect y="10.67" width="24" height="5.33" fill="#138808" rx="1.5" />
+            <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" strokeWidth="0.7" />
+            <circle cx="12" cy="8" r="0.5" fill="#000080" />
+          </svg>
+        </span>
       </div>
     </footer>
   );
