@@ -537,6 +537,19 @@ svg {
 .rm-ai__chip:hover { background: #d6eedf !important; border-color: var(--rm-primary) !important; }
 .rm-ai__foot { padding: 10px 12px; background: var(--rm-surface); border-top: 1px solid var(--rm-border); display: flex; gap: 8px; align-items: center; }
 
+.rm-highway-fallback { padding: 14px; border-radius: 14px; background: var(--rm-canvas); border: 1px solid var(--rm-border); display: flex; flex-direction: column; gap: 10px; }
+.rm-highway-fallback__head { display: flex; align-items: center; gap: 8px; color: var(--rm-ink); font-size: 14px; }
+.rm-highway-fallback__head svg { color: var(--rm-primary); flex-shrink: 0; }
+
+/* Rapido/Uber-style live mechanic rider pin + road ETA pill */
+.rm-rider-pin { position: relative; width: 46px; height: 46px; display: grid; place-items: center; }
+.rm-rider-pin__pulse { position: absolute; inset: 0; border-radius: 50%; background: rgba(47, 167, 112, 0.28); animation: rmRiderPulse 1.8s ease-out infinite; }
+.rm-rider-pin__badge { position: relative; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--rm-ink), var(--rm-primary)); color: #fff; border: 3px solid #fff; box-shadow: 0 6px 18px rgba(4, 51, 0, 0.35); display: grid; place-items: center; }
+@keyframes rmRiderPulse { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.65); opacity: 0; } }
+.rm-map__eta { position: absolute; top: 12px; right: 12px; z-index: 500; background: rgba(4, 51, 0, 0.92); color: #fff; padding: 7px 13px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 8px 20px rgba(4, 51, 0, 0.25); backdrop-filter: blur(6px); }
+.rm-map__eta strong { color: var(--rm-lime); font-weight: 800; }
+.rm-map__eta span { color: rgba(255, 255, 255, 0.85); font-size: 12px; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -25,6 +25,7 @@ export default () => ({
   dispatch: {
     radiusKm: parseFloat(process.env.DISPATCH_RADIUS_KM || '5'),
     maxRadiusKm: parseFloat(process.env.DISPATCH_MAX_RADIUS_KM || '20'),
+    highwayMaxRadiusKm: parseFloat(process.env.DISPATCH_HIGHWAY_MAX_RADIUS_KM || '50'),
     doorstepRadiusKm: parseFloat(process.env.DOORSTEP_RADIUS_KM || '15'),
     firstWaveSize: parseInt(process.env.DISPATCH_FIRST_WAVE || '5', 10),
     waveSeconds: parseInt(process.env.DISPATCH_WAVE_SECONDS || '30', 10),

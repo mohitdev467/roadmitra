@@ -13,7 +13,7 @@ export default function NearbyMechanics({ list = [], loading, value, onChange })
     return (
       <Empty
         image={Empty.PRESENTED_IMAGE_SIMPLE}
-        description="No mechanic online within 20 km right now. You can still send the request — we keep searching for 12 minutes and alert partners as they come online."
+        description="No mechanic online within 20 km right now. You can still send the request — we automatically widen search up to 50 km (Highway Mode) for 12 minutes, with 1033 NHAI helpline fallback."
       />
     );
 

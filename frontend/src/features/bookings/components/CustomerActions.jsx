@@ -1,9 +1,10 @@
 import { Alert, App, Button, Card, Form, Input, Modal, Rate, Space, Typography } from 'antd';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { TbCheck, TbCreditCard, TbKey, TbRadar2, TbX } from 'react-icons/tb';
+import { TbCheck, TbCreditCard, TbKey, TbPhoneCall, TbRadar2, TbRefresh, TbRoad, TbX } from 'react-icons/tb';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/app/hooks';
-import { STATUS_META } from '@/config/constants';
+import { STATUS_META, SUPPORT_PHONE } from '@/config/constants';
 import { usePricingPolicyQuery, usePublicPricingQuery } from '@/features/landing/api/publicApi';
 import { openCheckout } from '@/services/payments/checkout';
 import { apiError, dateTime, money } from '@/utils/format';
@@ -16,6 +17,40 @@ import {
 } from '../api/bookingApi';
 
 const QUOTE_GRACE_MINUTES = 20;
+
+function HighwayFallback({ showRetry = false }) {
+  return (
+    <div className="rm-highway-fallback">
+      <div className="rm-highway-fallback__head">
+        <TbRoad size={18} />
+        <strong>Highway & remote area fallback</strong>
+      </div>
+      <div className="rm-muted rm-text-xs">
+        Park safely on the shoulder, switch ON hazard lights, and stand behind the guardrail.
+      </div>
+      <Space direction="vertical" size={8} className="rm-w-100">
+        {showRetry && (
+          <Link to="/customer">
+            <Button type="primary" icon={<TbRefresh />} block>
+              Try again (50 km Highway Search)
+            </Button>
+          </Link>
+        )}
+        <Button icon={<TbPhoneCall />} href="tel:1033" block>
+          NHAI Highway Helpline · 1033 (Free Towing / Crane)
+        </Button>
+        <Space.Compact block>
+          <Button icon={<TbPhoneCall />} href={`tel:${SUPPORT_PHONE}`} style={{ flex: 1 }}>
+            RoadMitra Support
+          </Button>
+          <Button danger icon={<TbPhoneCall />} href="tel:112" style={{ flex: 1 }}>
+            Emergency · 112
+          </Button>
+        </Space.Compact>
+      </Space>
+    </div>
+  );
+}
 
 const useNow = (ms = 15000) => {
   const [now, setNow] = useState(Date.now());
@@ -199,13 +234,16 @@ export default function CustomerActions({ b }) {
                 <TbRadar2 />
               </div>
               <div>
-                <strong>Searching within {b.searchRadiusKm} km</strong>
+                <strong>
+                  {b.searchRadiusKm > 20 ? `Highway mode · searching within ${b.searchRadiusKm} km` : `Searching within ${b.searchRadiusKm} km`}
+                </strong>
                 <div className="rm-muted rm-text-sm">
-                  Round {Math.max(1, b.dispatchRound)} · the radius widens automatically until someone accepts
+                  Round {Math.max(1, b.dispatchRound)} · radius widens automatically up to 50 km until someone accepts
                 </div>
               </div>
             </div>
           )}
+          {b.type === 'EMERGENCY' && b.searchRadiusKm > 20 && <HighwayFallback />}
           <CancelButton b={b} fee={0} />
         </>
       );
@@ -285,12 +323,15 @@ export default function CustomerActions({ b }) {
       break;
     case 'CANCELLED':
       body = (
-        <Alert
-          type={b.cancellationFee > 0 ? 'warning' : 'info'}
-          showIcon
-          message={b.cancelReason || 'Cancelled'}
-          description={b.cancellationFee > 0 ? `A cancellation fee of ${money(b.cancellationFee)} was added to your next booking.` : 'No charges applied.'}
-        />
+        <>
+          <Alert
+            type={b.cancellationFee > 0 ? 'warning' : 'info'}
+            showIcon
+            message={b.cancelReason || 'Cancelled'}
+            description={b.cancellationFee > 0 ? `A cancellation fee of ${money(b.cancellationFee)} was added to your next booking.` : 'No charges applied.'}
+          />
+          {!b.mechanicId && b.cancellationFee === 0 && <HighwayFallback showRetry />}
+        </>
       );
       break;
     default:

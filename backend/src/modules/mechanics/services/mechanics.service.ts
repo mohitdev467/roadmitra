@@ -150,7 +150,7 @@ export class MechanicsService {
           longitude: m.longitude,
           distanceKm,
           searchRadiusKm: radius,
-          etaMinutes: Math.max(5, Math.round((distanceKm / 20) * 60)),
+          etaMinutes: Math.max(5, Math.round((distanceKm / (distanceKm > 15 ? 50 : 22)) * 60)),
           pricing: this.pricing.estimateWithConfig(config, distanceKm),
         };
       });

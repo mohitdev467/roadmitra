@@ -108,7 +108,7 @@ export default function RealtimeBridge() {
         invalidate([{ type: 'Booking', id: p.bookingId }]);
         notification.open({
           key: `search-${p.bookingId}`,
-          message: 'Widening the search',
+          message: p.highwayMode ? 'Highway mode · searching up to 50 km' : 'Widening the search',
           description: `Now looking within ${p.radiusKm} km — ${p.notified} mechanic${p.notified === 1 ? '' : 's'} notified.`,
           placement: 'bottomRight',
           duration: 5,

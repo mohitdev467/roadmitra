@@ -85,7 +85,8 @@ export class BookingSchedulerService implements OnApplicationBootstrap, OnModule
   }
 
   private grow(radius: number) {
-    return Math.min(round2(radius * RADIUS_GROWTH), this.config.get<number>('dispatch.maxRadiusKm'));
+    const cap = this.config.get<number>('dispatch.highwayMaxRadiusKm') || 50;
+    return Math.min(round2(radius * RADIUS_GROWTH), cap);
   }
 
   private async advance(b: Booking, round: number, radius: number, releasePreferred: boolean) {
@@ -98,11 +99,13 @@ export class BookingSchedulerService implements OnApplicationBootstrap, OnModule
     const res = await this.repo.update({ id: b.id, status: BookingStatus.SEARCHING }, set);
     if (!res.affected) return;
     const notified = await this.dispatcher.notify({ ...b, ...set }, false);
+    const cityMax = this.config.get<number>('dispatch.maxRadiusKm') || 20;
     this.realtime.toUser(b.customerId, 'booking:searching', {
       bookingId: b.id,
       round,
       radiusKm: radius,
       notified,
+      highwayMode: radius > cityMax,
       preferredReleased: releasePreferred,
     });
   }
