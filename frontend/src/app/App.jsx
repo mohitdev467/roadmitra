@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Provider } from 'react-redux';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { theme } from '@/config/theme';
+import AssistantWidget from '@/features/assistant/components/AssistantWidget';
 import { useRefreshMutation } from '@/features/auth/api/authApi';
 import { loggedOut, setCredentials } from '@/features/auth/authSlice';
 import { useAppDispatch } from './hooks';
@@ -49,6 +50,7 @@ export default function App() {
               <SessionBootstrap />
               <ScrollToTop />
               <AppRoutes />
+              <AssistantWidget />
             </BrowserRouter>
           </AntApp>
         </ConfigProvider>

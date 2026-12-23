@@ -142,7 +142,7 @@ export default function MechanicActions({ b, readOnly }) {
             <span>Collect from customer</span>
             <strong>{money(b.totalAmount)}</strong>
           </div>
-          <Alert type="info" showIcon message="Ask the customer to pay in the app. If they pay cash, confirm below — the platform share is deducted from your wallet." />
+          <Alert type="info" showIcon message="Ask the customer to pay in the app. If cash, confirm below — platform share (customer lead + payment guarantee ke liye) wallet se auto-debit hoga." />
           <Button
             size="large"
             block
@@ -151,7 +151,7 @@ export default function MechanicActions({ b, readOnly }) {
             onClick={() =>
               modal.confirm({
                 title: `Received ${money(b.totalAmount)} in cash?`,
-                content: `${money(b.commissionAmount)} platform share will be deducted from your wallet.`,
+                content: `${money(b.commissionAmount)} platform share wallet se katega. Ye fee customer lead, payment guarantee aur visit-fee safety ke liye hai — bina iske customer tak pahunch hi nahi sakte the.`,
                 onOk: () => run(() => cash(b.id).unwrap(), 'Cash payment recorded'),
               })
             }

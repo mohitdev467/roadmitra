@@ -64,7 +64,18 @@ export default function BillCard({ b, showSplit = false, title = 'Bill summary' 
             value={money(q.amount)}
           />
         ))}
-        <Line label="Convenience fee" value={money(b.platformFee)} />
+        <Line
+          label="Convenience fee"
+          value={money(b.platformFee)}
+          extra={
+            <InfoTip title="Ye fee mechanic ko nahi milti. Platform isse verified mechanic matching, live tracking, OTP safety, digital bill aur price protection (standard-rate check), 24×7 support aur SOS par lagata hai. RSA members ke liye ye fee FREE hai." />
+          }
+        />
+        {!showSplit && (
+          <div className="rm-muted rm-text-xs" style={{ marginTop: -2 }}>
+            Convenience fee mechanic ko nahi jaati — ye platform ki verified matching, live tracking, safety aur support ki fee hai. RSA membership par FREE.
+          </div>
+        )}
         {b.previousDues > 0 && <Line label="Previous dues (cancellation)" value={money(b.previousDues)} />}
         {b.membershipDiscount > 0 && <Line label="RSA membership benefit" value={`− ${money(b.membershipDiscount)}`} danger={false} />}
         <Divider className="rm-bill__divider" />
@@ -73,6 +84,9 @@ export default function BillCard({ b, showSplit = false, title = 'Bill summary' 
           <>
             <Line label={`Platform share (${b.commissionPercent}% + fee)`} value={`− ${money(b.commissionAmount)}`} danger />
             <Line label="Partner earning" value={<span className="rm-text-success">{money(b.partnerEarning)}</span>} strong />
+            <div className="rm-muted rm-text-xs">
+              Platform share ke badle aapko ready customer, guaranteed payment, estimate decline hone par bhi visit fee, membership waiver ka kharcha platform bear karta hai (aapki earning kam nahi hoti), aur zero marketing kharcha milta hai.
+            </div>
           </>
         )}
         {b.paymentMethod && (

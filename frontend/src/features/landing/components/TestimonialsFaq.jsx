@@ -10,6 +10,8 @@ const REVIEWS = [
 ];
 
 const FAQ = [
+  { q: 'Convenience fee kyun hai? Ye mechanic ko milti hai kya?', a: 'Nahi — convenience fee (Bike ₹19, Car ₹39 jaisi chhoti flat fee) mechanic ko nahi jaati. Isse platform verified mechanic ko 10–20 minutes me bulata hai, live tracking, OTP safety, standard-rate price check, digital bill, 24×7 support aur SOS deta hai. RSA membership lene par ye fee bilkul FREE ho jaati hai.' },
+  { q: 'Mechanic platform ko commission kyun deta hai?', a: 'Kyunki customer, job aur payment guarantee platform lata hai — bina platform ke mechanic ko customer dhundna, khada rehna aur marketing kharcha khud karna padta. Commission sirf visit + approved repair par hai (Bike/Auto 15%, Car 18%, Truck 12%). Online payment me earning auto wallet me credit hoti hai; cash job par commission wallet se debit hota hai, aur ₹500 se zyada dues par naye jobs pause ho jaate hain. Estimate decline ho tab bhi visit fee earning me judti hai, aur RSA waiver ka kharcha platform bear karta hai — mechanic ki earning kam nahi hoti.' },
   { q: 'How fast will a mechanic reach me?', a: 'Usually 10–20 minutes in cities. We ring the 5 nearest verified mechanics first and widen the search every 30 seconds up to 20 km.' },
   { q: 'What if the mechanic quotes too much?', a: 'Every common job has a standard max price. If a quote is above it, it’s flagged in red. You can ask in chat, decline and pay only the visit fee.' },
   { q: 'Can I cancel?', a: 'Free while searching and within 2 minutes of acceptance. After that a small fee compensates the mechanic’s travel. If the mechanic arrives but doesn’t send an estimate within 20 minutes, you can cancel free.' },
