@@ -39,18 +39,12 @@ export default function LoginPage() {
         <Form.Item name="email" label="Email" rules={rules.email}>
           <Input prefix={<TbMail />} placeholder="you@example.com" autoComplete="email" inputMode="email" />
         </Form.Item>
-        <Form.Item
-          name="password"
-          label={
-            <div className="rm-label-row">
-              <span>Password</span>
-              <Link to="/forgot-password">Forgot password?</Link>
-            </div>
-          }
-          rules={[{ required: true, message: 'Enter your password' }]}
-        >
+        <Form.Item name="password" label="Password" rules={[{ required: true, message: 'Enter your password' }]} style={{ marginBottom: 10 }}>
           <Input.Password prefix={<TbLock />} placeholder="••••••••" autoComplete="current-password" />
         </Form.Item>
+        <div style={{ textAlign: 'left', marginBottom: 18 }}>
+          <Link to="/forgot-password">Forgot password?</Link>
+        </div>
         <Button type="primary" htmlType="submit" block loading={isLoading}>
           Sign in
         </Button>
